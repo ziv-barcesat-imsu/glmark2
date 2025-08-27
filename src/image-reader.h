@@ -55,24 +55,25 @@ private:
     PNGReaderPrivate *priv_;
 };
 
-struct JPEGReaderPrivate;
-
-class JPEGReader : public ImageReader
-{
-public:
-    JPEGReader(const std::filesystem::path& filename);
-
-    virtual ~JPEGReader();
-    bool error();
-    bool nextRow(unsigned char *dst);
-    unsigned int width() const;
-    unsigned int height() const;
-    unsigned int pixelBytes() const;
-
-private:
-    bool init(const std::filesystem::path& filename);
-    void finish();
-
-    JPEGReaderPrivate *priv_;
-};
+// JPEG support removed for Android build
+// struct JPEGReaderPrivate;
+// 
+// class JPEGReader : public ImageReader
+// {
+// public:
+//     JPEGReader(const std::filesystem::path& filename);
+// 
+//     virtual ~JPEGReader();
+//     bool error();
+//     bool nextRow(unsigned char *dst);
+//     unsigned int width() const;
+//     unsigned int height() const;
+//     unsigned int pixelBytes() const;
+// 
+// private:
+//     bool init(const std::filesystem::path& filename);
+//     void finish();
+// 
+//     JPEGReaderPrivate *priv_;
+// };
 
